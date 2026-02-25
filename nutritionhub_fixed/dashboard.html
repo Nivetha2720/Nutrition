@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - NutritionHub</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="dashboard" class="dashboard-page">
+
+  <div id="navbar-container"></div>
+
+  <div class="dash-layout">
+
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-avatar-wrap">
+        <div class="sidebar-avatar" id="sidebar-avatar">?</div>
+        <div class="sidebar-name" id="sidebar-name">Loading...</div>
+        <div class="sidebar-role">Premium Member</div>
+      </div>
+
+      <div class="sidebar-section-title">Main</div>
+      <a href="dashboard.html" class="sidebar-link active"><span class="s-icon">📊</span>Dashboard</a>
+      <a href="profile.html" class="sidebar-link"><span class="s-icon">👤</span>My Profile</a>
+      <a href="#" class="sidebar-link"><span class="s-icon">📅</span>Meal Planner</a>
+      <a href="#" class="sidebar-link"><span class="s-icon">📈</span>Progress</a>
+
+      <div class="sidebar-section-title">Calculators</div>
+      <a href="bmi.html" class="sidebar-link"><span class="s-icon">⚖️</span>BMI Calculator</a>
+      <a href="calorie.html" class="sidebar-link"><span class="s-icon">🔥</span>Calorie Calculator</a>
+      <a href="macro.html" class="sidebar-link"><span class="s-icon">🥗</span>Macro Calculator</a>
+      <a href="protein.html" class="sidebar-link"><span class="s-icon">💪</span>Protein Calculator</a>
+      <a href="carb.html" class="sidebar-link"><span class="s-icon">🍞</span>Carb Calculator</a>
+      <a href="bodyfat.html" class="sidebar-link"><span class="s-icon">📏</span>Body Fat Calculator</a>
+      <a href="idealweight.html" class="sidebar-link"><span class="s-icon">🎯</span>Ideal Weight</a>
+      <a href="water.html" class="sidebar-link"><span class="s-icon">💧</span>Water Intake</a>
+
+      <div class="sidebar-section-title">Account</div>
+      <a href="profile.html" class="sidebar-link"><span class="s-icon">⚙️</span>Settings</a>
+      <a href="#" class="sidebar-link sidebar-logout" onclick="doLogout()"><span class="s-icon">🚪</span>Logout</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+      <!-- Welcome Banner -->
+      <div class="welcome-banner">
+        <div class="welcome-avatar" id="dash-welcome-avatar">?</div>
+        <div class="welcome-text">
+          <h4 id="dash-welcome-name">Welcome back!</h4>
+          <p>Here's your personalized nutrition dashboard for today.</p>
+        </div>
+        <div class="welcome-date">
+          <div class="date-val" id="dash-date"></div>
+          <div class="date-label">Today</div>
+        </div>
+      </div>
+
+      <!-- Nutrition Cards -->
+      <div class="nutrition-cards">
+        <div class="nut-card">
+          <div class="nut-card-top"><div class="nut-icon" style="background:#e8f7f0;">🔥</div><span class="nut-label">Calories</span></div>
+          <div class="nut-value" id="nut-val-cal">0</div>
+          <div class="nut-goal-text" id="nut-goal-cal">Goal: 2,500 kcal</div>
+          <div class="nut-bar"><div class="nut-bar-fill" id="nut-bar-cal" style="width:0%;background:#2d9e6b;"></div></div>
+          <div class="nut-pct" id="nut-pct-cal" style="color:#2d9e6b;">0% of goal</div>
+        </div>
+        <div class="nut-card">
+          <div class="nut-card-top"><div class="nut-icon" style="background:#e8f0fe;">💪</div><span class="nut-label">Protein</span></div>
+          <div class="nut-value" id="nut-val-pro">0<span style="font-size:0.9rem;font-weight:500;">g</span></div>
+          <div class="nut-goal-text" id="nut-goal-pro">Goal: 180g</div>
+          <div class="nut-bar"><div class="nut-bar-fill" id="nut-bar-pro" style="width:0%;background:#4a90d9;"></div></div>
+          <div class="nut-pct" id="nut-pct-pro" style="color:#4a90d9;">0% of goal</div>
+        </div>
+        <div class="nut-card">
+          <div class="nut-card-top"><div class="nut-icon" style="background:#fff3e0;">🍞</div><span class="nut-label">Carbs</span></div>
+          <div class="nut-value" id="nut-val-carb">0<span style="font-size:0.9rem;font-weight:500;">g</span></div>
+          <div class="nut-goal-text" id="nut-goal-carb">Goal: 250g</div>
+          <div class="nut-bar"><div class="nut-bar-fill" id="nut-bar-carb" style="width:0%;background:#f4a836;"></div></div>
+          <div class="nut-pct" id="nut-pct-carb" style="color:#f4a836;">0% of goal</div>
+        </div>
+        <div class="nut-card">
+          <div class="nut-card-top"><div class="nut-icon" style="background:#fce8e8;">🥑</div><span class="nut-label">Fats</span></div>
+          <div class="nut-value" id="nut-val-fat">0<span style="font-size:0.9rem;font-weight:500;">g</span></div>
+          <div class="nut-goal-text" id="nut-goal-fat">Goal: 80g</div>
+          <div class="nut-bar"><div class="nut-bar-fill" id="nut-bar-fat" style="width:0%;background:#e05c5c;"></div></div>
+          <div class="nut-pct" id="nut-pct-fat" style="color:#e05c5c;">0% of goal</div>
+        </div>
+      </div>
+
+      <!-- Chart + Goals Grid -->
+      <div class="dash-grid">
+        <!-- Nutrition Chart -->
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h5>📊 Daily Nutrition Summary</h5>
+            <a href="profile.html">Update Log →</a>
+          </div>
+          <div class="dash-card-body">
+            <div class="chart-ring-section">
+              <div class="ring-wrap">
+                <canvas id="nutrition-ring"></canvas>
+                <div class="ring-center">
+                  <div class="rc-val" id="ring-center-val">0</div>
+                  <div class="rc-sub">kcal today</div>
+                </div>
+              </div>
+              <div class="macro-list">
+                <div class="macro-row">
+                  <div class="macro-dot" style="background:#2d9e6b;"></div>
+                  <div class="macro-info">
+                    <div class="macro-name">Calories</div>
+                    <div class="macro-val" id="ml-cal">0 / 2500 kcal</div>
+                    <div class="macro-bar"><div class="macro-bar-fill" style="background:#2d9e6b;width:0%;" id="mlb-cal"></div></div>
+                  </div>
+                </div>
+                <div class="macro-row">
+                  <div class="macro-dot" style="background:#4a90d9;"></div>
+                  <div class="macro-info">
+                    <div class="macro-name">Protein</div>
+                    <div class="macro-val" id="ml-pro">0 / 180 g</div>
+                    <div class="macro-bar"><div class="macro-bar-fill" style="background:#4a90d9;width:0%;" id="mlb-pro"></div></div>
+                  </div>
+                </div>
+                <div class="macro-row">
+                  <div class="macro-dot" style="background:#f4a836;"></div>
+                  <div class="macro-info">
+                    <div class="macro-name">Carbohydrates</div>
+                    <div class="macro-val" id="ml-carb">0 / 250 g</div>
+                    <div class="macro-bar"><div class="macro-bar-fill" style="background:#f4a836;width:0%;" id="mlb-carb"></div></div>
+                  </div>
+                </div>
+                <div class="macro-row">
+                  <div class="macro-dot" style="background:#e05c5c;"></div>
+                  <div class="macro-info">
+                    <div class="macro-name">Fats</div>
+                    <div class="macro-val" id="ml-fat">0 / 80 g</div>
+                    <div class="macro-bar"><div class="macro-bar-fill" style="background:#e05c5c;width:0%;" id="mlb-fat"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Goals Panel -->
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h5>🎯 Your Nutrition Goals</h5>
+            <a href="profile.html">Edit</a>
+          </div>
+          <div class="dash-card-body">
+            <div class="goal-row"><a href="bmi.html"><div class="goal-icon" style="background:#e8f7f0;">⚖️</div>BMI Calculator</a><span style="color:var(--text-light);font-size:0.8rem;">›</span></div>
+            <div class="goal-row"><a href="calorie.html"><div class="goal-icon" style="background:#fff3e0;">🔥</div>Calorie Calculator</a><span style="color:var(--text-light);font-size:0.8rem;">›</span></div>
+            <div class="goal-row"><a href="macro.html"><div class="goal-icon" style="background:#e8f0fe;">🥗</div>Macro Calculator</a><span style="color:var(--text-light);font-size:0.8rem;">›</span></div>
+            <div class="goal-row"><a href="bmi.html"><div class="goal-icon" style="background:#fce8e8;">💪</div>Protein Calculator</a><span style="color:var(--text-light);font-size:0.8rem;">›</span></div>
+            <button class="btn-update-goals" onclick="updateGoals()">🎯 Update My Goals</button>
+
+            <div style="margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid var(--gray-border);">
+              <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-light);margin-bottom:0.6rem;">Health Calculators</div>
+              <div class="goal-row"><a href="bmi.html"><div class="goal-icon" style="background:#e8f7f0;">⚖️</div>BMI Calculator</a><span style="color:var(--text-light);font-size:0.8rem;">›</span></div>
+              <div class="goal-row"><a href="calorie.html"><div class="goal-icon" style="background:#fff3e0;">🔥</div>Calorie Calculator</a><span style="color:var(--text-light);font-size:0.8rem;">›</span></div>
+              <div class="goal-row"><a href="macro.html"><div class="goal-icon" style="background:#e8f0fe;">🥗</div>Macro Calculator</a><span style="color:var(--text-light);font-size:0.8rem;">›</span></div>
+              <div class="goal-row"><a href="bmi.html"><div class="goal-icon" style="background:#fce8e8;">💪</div>Protein Calculator</a><span style="color:var(--text-light);font-size:0.8rem;">›</span></div>
+              <a href="bmi.html" style="display:block;text-align:center;margin-top:0.75rem;padding:0.6rem;border:2px solid var(--primary);border-radius:var(--radius-sm);color:var(--primary);font-weight:700;font-size:0.83rem;">View All Calculators →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Suggested Articles -->
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h5>📰 Suggested Articles</h5>
+          <a href="health-tips.html">View All →</a>
+        </div>
+        <div class="dash-card-body">
+          <div class="suggested-grid">
+            <a href="health-tips.html" class="suggested-card">
+              <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=300&q=80" alt="Superfoods" class="suggested-img">
+              <div class="suggested-body">
+                <div class="suggested-tag">🌿 Nutrition</div>
+                <div class="suggested-title">10 Superfoods to Boost Your Immunity</div>
+                <div class="suggested-meta">5 min read · 2,430 views</div>
+              </div>
+            </a>
+            <a href="health-tips.html" class="suggested-card">
+              <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=300&q=80" alt="Meal Prep" class="suggested-img">
+              <div class="suggested-body">
+                <div class="suggested-tag">🍽️ Meal Prep</div>
+                <div class="suggested-title">Healthy Meal Prep Tips for Busy People</div>
+                <div class="suggested-meta">7 min read · 3,120 views</div>
+              </div>
+            </a>
+            <a href="health-tips.html" class="suggested-card">
+              <img src="https://images.unsplash.com/photo-1543362906-acfc16c67564?w=300&q=80" alt="Macronutrients" class="suggested-img">
+              <div class="suggested-body">
+                <div class="suggested-tag">📊 Education</div>
+                <div class="suggested-title">Understanding Macronutrients: Carbs, Proteins &amp; Fats</div>
+                <div class="suggested-meta">6 min read · 4,890 views</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calculation History -->
+      <div class="dash-card" id="history-section" style="margin-top:1.5rem;">
+        <div class="dash-card-header">
+          <h5>📈 My Calculation History</h5>
+          <a href="#" onclick="clearHistory(); return false;" style="color:#e05c5c;font-size:0.82rem;">Clear History</a>
+        </div>
+        <div id="calc-history-list" style="min-height:60px;">
+          <p style="color:var(--text-light);font-size:0.88rem;">No saved calculations yet. Use any calculator and click "Save to My Progress"!</p>
+        </div>
+      </div>
+
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="assets/js/script.js"></script>
+  <script>
+    // Extra macro list labels after dashboard loads
+    document.addEventListener('DOMContentLoaded', function () {
+      const user = NH.getCurrentUser();
+      if (!user) return;
+      const log = user.todayLog || {};
+      const goals = user.goals || { calories: 2500, protein: 180, carbs: 250, fats: 80 };
+      function setMl(id, cur, goal, barId) {
+        const el = document.getElementById(id);
+        const bar = document.getElementById(barId);
+        if (el) el.textContent = cur + ' / ' + goal;
+        if (bar) setTimeout(function () { bar.style.width = Math.min(goal > 0 ? Math.round(cur / goal * 100) : 0, 100) + '%'; }, 500);
+      }
+      setMl('ml-cal', log.calories || 0, goals.calories, 'mlb-cal');
+      setMl('ml-pro', (log.protein || 0) + 'g', goals.protein + 'g', 'mlb-pro');
+      setMl('ml-carb', (log.carbs || 0) + 'g', goals.carbs + 'g', 'mlb-carb');
+      setMl('ml-fat', (log.fats || 0) + 'g', goals.fats + 'g', 'mlb-fat');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Body Fat Calculator - NutritionHub</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="calculators">
+  <div id="navbar-container"></div>
+  <div class="calc-page">
+    <div class="calc-container">
+      <div class="calc-header">
+        <div class="calc-icon-lg" style="background:linear-gradient(135deg,#fce4ec,#f48fb1);">📊</div>
+        <h2>Body Fat Calculator</h2>
+        <p>Estimate your body fat percentage using the U.S. Navy circumference method.</p>
+      </div>
+      <div class="calc-nav">
+        <a href="bmi.html" class="calc-nav-btn">⚖️ BMI</a>
+        <a href="calorie.html" class="calc-nav-btn">🔥 Calories</a>
+        <a href="macro.html" class="calc-nav-btn">🥗 Macros</a>
+        <a href="protein.html" class="calc-nav-btn">🥩 Protein</a>
+        <a href="carb.html" class="calc-nav-btn">🌾 Carbs</a>
+        <a href="bodyfat.html" class="calc-nav-btn active">📊 Body Fat</a>
+        <a href="idealweight.html" class="calc-nav-btn">⚖️ Ideal Weight</a>
+        <a href="bmr.html" class="calc-nav-btn">❤️ BMR</a>
+        <a href="water.html" class="calc-nav-btn">💧 Water</a>
+      </div>
+      <div id="bf-result" class="result-card"></div>
+      <div class="calc-form-card">
+        <h5>📋 Enter Your Measurements (cm)</h5>
+        <div class="mb-3">
+          <label class="form-label">Gender</label>
+          <div class="gender-toggle">
+            <button type="button" class="gender-btn active" data-gender="male">♂ Male</button>
+            <button type="button" class="gender-btn" data-gender="female">♀ Female</button>
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label" for="bf-height">Height (cm)</label>
+            <input type="number" id="bf-height" placeholder="175" min="50" max="300" value="175">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="bf-neck">Neck (cm)</label>
+            <input type="number" id="bf-neck" placeholder="38" min="20" max="80" value="38">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="bf-waist">Waist (cm)</label>
+            <input type="number" id="bf-waist" placeholder="85" min="40" max="200" value="85">
+          </div>
+        </div>
+        <div class="row g-3 mt-1" id="bf-hip-row" style="display:none;">
+          <div class="col-md-4">
+            <label class="form-label" for="bf-hip">Hip (cm) <small style="color:var(--text-light)">(Women only)</small></label>
+            <input type="number" id="bf-hip" placeholder="95" min="40" max="200" value="95">
+          </div>
+        </div>
+        <div class="mt-4">
+          <button type="button" class="btn-calc" onclick="calcBodyFat()">⚡ Calculate Body Fat</button>
+        </div>
+      </div>
+      <div class="info-card">
+        <h5>📖 Body Fat Categories (ACE)</h5>
+        <div class="info-row"><span class="info-key">⚡ Essential Fat (Men)</span><span class="info-val">2 – 5%</span></div>
+        <div class="info-row"><span class="info-key">🏆 Athlete (Men)</span><span class="info-val">6 – 13%</span></div>
+        <div class="info-row"><span class="info-key">🟢 Fitness (Men)</span><span class="info-val">14 – 17%</span></div>
+        <div class="info-row"><span class="info-key">🟡 Average (Men)</span><span class="info-val">18 – 24%</span></div>
+        <div class="info-row"><span class="info-key">🔴 Obese (Men)</span><span class="info-val">25%+</span></div>
+        <div class="info-row"><span class="info-key">⚡ Essential Fat (Women)</span><span class="info-val">10 – 13%</span></div>
+        <div class="info-row"><span class="info-key">🏆 Athlete (Women)</span><span class="info-val">14 – 20%</span></div>
+        <div class="info-row"><span class="info-key">🟢 Fitness (Women)</span><span class="info-val">21 – 24%</span></div>
+        <div class="info-row"><span class="info-key">🟡 Average (Women)</span><span class="info-val">25 – 31%</span></div>
+        <div class="info-row"><span class="info-key">🔴 Obese (Women)</span><span class="info-val">32%+</span></div>
+        <p style="font-size:0.78rem;color:var(--text-light);margin-top:1rem;padding-top:1rem;border-top:1px solid var(--gray-border);margin-bottom:0;">⚠️ This uses the U.S. Navy circumference method — an estimate. DEXA scan or hydrostatic weighing give more accurate results.</p>
+      </div>
+    </div>
+  </div>
+  <div id="footer-container"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="assets/js/script.js"></script>
+  <script>
+    // Show/hide hip measurement based on gender
+    document.addEventListener('click', function(e) {
+      if (e.target.classList.contains('gender-btn') && e.target.closest('.gender-toggle')) {
+        const gender = e.target.dataset.gender;
+        const hipRow = document.getElementById('bf-hip-row');
+        if (hipRow) hipRow.style.display = gender === 'female' ? 'flex' : 'none';
+      }
+    });
+  </script>
+</body>
+</html>

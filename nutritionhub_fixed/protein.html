@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Protein Calculator - NutritionHub</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="calculators">
+  <div id="navbar-container"></div>
+  <div class="calc-page">
+    <div class="calc-container">
+      <div class="calc-header">
+        <div class="calc-icon-lg" style="background:linear-gradient(135deg,#e8f0f7,#c5d9ed);">🥩</div>
+        <h2>Protein Calculator</h2>
+        <p>Find your daily protein requirement based on your weight, activity, and goals.</p>
+      </div>
+      <div class="calc-nav">
+        <a href="bmi.html" class="calc-nav-btn">⚖️ BMI</a>
+        <a href="calorie.html" class="calc-nav-btn">🔥 Calories</a>
+        <a href="macro.html" class="calc-nav-btn">🥗 Macros</a>
+        <a href="protein.html" class="calc-nav-btn active">🥩 Protein</a>
+        <a href="carb.html" class="calc-nav-btn">🌾 Carbs</a>
+        <a href="bodyfat.html" class="calc-nav-btn">📊 Body Fat</a>
+        <a href="idealweight.html" class="calc-nav-btn">⚖️ Ideal Weight</a>
+        <a href="bmr.html" class="calc-nav-btn">❤️ BMR</a>
+        <a href="water.html" class="calc-nav-btn">💧 Water</a>
+      </div>
+      <div id="protein-result" class="result-card"></div>
+      <div class="calc-form-card">
+        <h5>📋 Enter Your Details</h5>
+        <div class="mb-3">
+          <label class="form-label">Gender</label>
+          <div class="gender-toggle">
+            <button type="button" class="gender-btn active" data-gender="male">♂ Male</button>
+            <button type="button" class="gender-btn" data-gender="female">♀ Female</button>
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label" for="prot-weight">Weight (kg)</label>
+            <input type="number" id="prot-weight" placeholder="70" min="20" max="300" value="70">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="prot-age">Age (years)</label>
+            <input type="number" id="prot-age" placeholder="25" min="10" max="100" value="25">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="prot-activity">Activity Level</label>
+            <select class="form-select" id="prot-activity">
+              <option value="sedentary">Sedentary</option>
+              <option value="light">Lightly Active</option>
+              <option value="moderate" selected>Moderately Active</option>
+              <option value="very">Very Active</option>
+              <option value="extra">Extra Active / Athlete</option>
+            </select>
+          </div>
+        </div>
+        <div class="mb-3 mt-3">
+          <label class="form-label" for="prot-goal">Your Goal</label>
+          <select class="form-select" id="prot-goal">
+            <option value="maintain">Maintain Weight</option>
+            <option value="lose">Lose Weight</option>
+            <option value="muscle">Build Muscle</option>
+            <option value="athlete">Athletic Performance</option>
+          </select>
+        </div>
+        <div class="mt-4">
+          <button type="button" class="btn-calc" onclick="calcProtein()">⚡ Calculate Protein</button>
+        </div>
+      </div>
+      <div class="info-card">
+        <h5>📖 Protein Intake Guidelines</h5>
+        <div class="info-row"><span class="info-key">🔵 Sedentary Adults</span><span class="info-val">0.8 g/kg body weight</span></div>
+        <div class="info-row"><span class="info-key">🟢 Active Adults</span><span class="info-val">1.2 – 1.6 g/kg</span></div>
+        <div class="info-row"><span class="info-key">🟡 Muscle Building</span><span class="info-val">1.6 – 2.2 g/kg</span></div>
+        <div class="info-row"><span class="info-key">🔴 Elite Athletes</span><span class="info-val">2.0 – 3.1 g/kg</span></div>
+        <p style="font-size:0.78rem;color:var(--text-light);margin-top:1rem;padding-top:1rem;border-top:1px solid var(--gray-border);margin-bottom:0;">⚠️ Protein needs vary by individual. Consult a registered dietitian for personalized recommendations.</p>
+      </div>
+    </div>
+  </div>
+  <div id="footer-container"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carb Calculator - NutritionHub</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="calculators">
+  <div id="navbar-container"></div>
+  <div class="calc-page">
+    <div class="calc-container">
+      <div class="calc-header">
+        <div class="calc-icon-lg" style="background:linear-gradient(135deg,#fef9e7,#fde68a);">🌾</div>
+        <h2>Carb Calculator</h2>
+        <p>Calculate your optimal daily carbohydrate intake based on your goals and activity.</p>
+      </div>
+      <div class="calc-nav">
+        <a href="bmi.html" class="calc-nav-btn">⚖️ BMI</a>
+        <a href="calorie.html" class="calc-nav-btn">🔥 Calories</a>
+        <a href="macro.html" class="calc-nav-btn">🥗 Macros</a>
+        <a href="protein.html" class="calc-nav-btn">🥩 Protein</a>
+        <a href="carb.html" class="calc-nav-btn active">🌾 Carbs</a>
+        <a href="bodyfat.html" class="calc-nav-btn">📊 Body Fat</a>
+        <a href="idealweight.html" class="calc-nav-btn">⚖️ Ideal Weight</a>
+        <a href="bmr.html" class="calc-nav-btn">❤️ BMR</a>
+        <a href="water.html" class="calc-nav-btn">💧 Water</a>
+      </div>
+      <div id="carb-result" class="result-card"></div>
+      <div class="calc-form-card">
+        <h5>📋 Enter Your Details</h5>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label" for="carb-calories">Daily Calorie Target</label>
+            <input type="number" id="carb-calories" placeholder="2000" min="500" max="6000" value="2000">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="carb-weight">Body Weight (kg)</label>
+            <input type="number" id="carb-weight" placeholder="70" min="20" max="300" value="70">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="carb-activity">Activity Level</label>
+            <select class="form-select" id="carb-activity">
+              <option value="low">Low (Sedentary)</option>
+              <option value="moderate" selected>Moderate</option>
+              <option value="high">High (Very Active)</option>
+              <option value="athlete">Athlete / Endurance</option>
+            </select>
+          </div>
+        </div>
+        <div class="mb-3 mt-3">
+          <label class="form-label" for="carb-goal">Diet Goal</label>
+          <select class="form-select" id="carb-goal">
+            <option value="balanced" selected>Balanced Diet</option>
+            <option value="lose">Weight Loss</option>
+            <option value="keto">Ketogenic (Very Low Carb)</option>
+            <option value="muscle">Muscle Building</option>
+            <option value="endurance">Endurance Performance</option>
+          </select>
+        </div>
+        <div class="mt-4">
+          <button type="button" class="btn-calc" onclick="calcCarbs()">⚡ Calculate Carbs</button>
+        </div>
+      </div>
+      <div class="info-card">
+        <h5>📖 Carbohydrate Guidelines</h5>
+        <div class="info-row"><span class="info-key">🔵 Ketogenic</span><span class="info-val">20 – 50 g/day</span></div>
+        <div class="info-row"><span class="info-key">🟢 Low Carb</span><span class="info-val">50 – 150 g/day</span></div>
+        <div class="info-row"><span class="info-key">🟡 Moderate</span><span class="info-val">150 – 250 g/day</span></div>
+        <div class="info-row"><span class="info-key">🔴 High Carb / Athlete</span><span class="info-val">250 – 500+ g/day</span></div>
+        <p style="font-size:0.78rem;color:var(--text-light);margin-top:1rem;padding-top:1rem;border-top:1px solid var(--gray-border);margin-bottom:0;">⚠️ Carbohydrate needs depend on individual metabolism, activity level, and health goals. Consult a dietitian for personalized guidance.</p>
+      </div>
+    </div>
+  </div>
+  <div id="footer-container"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Macro Calculator - NutritionHub</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="calculators">
+  <div id="navbar-container"></div>
+  <div class="calc-page">
+    <div class="calc-container">
+      <div class="calc-header">
+        <div class="calc-icon-lg" style="background:linear-gradient(135deg,#e8f0fe,#d0e2ff);">🥗</div>
+        <h2>Macro Calculator</h2>
+        <p>Calculate your optimal protein, carbohydrate, and fat intake for your specific goal.</p>
+      </div>
+      <div class="calc-nav">
+        <a href="bmi.html" class="calc-nav-btn">⚖️ BMI</a>
+        <a href="calorie.html" class="calc-nav-btn">🔥 Calories</a>
+        <a href="macro.html" class="calc-nav-btn active">🥗 Macros</a>
+        <a href="protein.html" class="calc-nav-btn">🥩 Protein</a>
+        <a href="carb.html" class="calc-nav-btn">🌾 Carbs</a>
+        <a href="bodyfat.html" class="calc-nav-btn">📊 Body Fat</a>
+        <a href="idealweight.html" class="calc-nav-btn">🎯 Ideal Weight</a>
+        <a href="bmr.html" class="calc-nav-btn">❤️ BMR</a>
+        <a href="water.html" class="calc-nav-btn">💧 Water</a>
+      </div>
+      <div id="mac-result" class="result-card"></div>
+      <div class="calc-form-card">
+        <h5>📋 Your Macro Settings</h5>
+        <div class="mb-3">
+          <label class="form-label" for="mac-calories">Daily Calorie Target (kcal)</label>
+          <input type="number" id="mac-calories" placeholder="e.g. 2000" min="500" max="10000" value="2000">
+          <p style="font-size:0.78rem;color:var(--text-light);margin-top:6px;margin-bottom:0;">
+            Don't know your calories? <a href="calorie.html" style="color:var(--primary);font-weight:600;">Calculate them first →</a>
+          </p>
+        </div>
+        <div class="mb-4">
+          <label class="form-label" for="mac-goal">Your Goal</label>
+          <select class="form-select" id="mac-goal">
+            <option value="balanced">⚖️ Balanced (30% P / 40% C / 30% F)</option>
+            <option value="muscle">💪 Build Muscle (35% P / 45% C / 20% F)</option>
+            <option value="lose">🔥 Lose Weight (40% P / 30% C / 30% F)</option>
+            <option value="keto">🥑 Ketogenic (25% P / 5% C / 70% F)</option>
+            <option value="athlete">🏃 Athletic Performance (30% P / 55% C / 15% F)</option>
+          </select>
+        </div>
+        <button type="button" class="btn-calc" onclick="calcMacros()">⚡ Calculate Macros</button>
+      </div>
+      <div class="calc-form-card">
+        <h5>📊 Macro Distribution Chart</h5>
+        <div style="max-width:300px;margin:0 auto;">
+          <canvas id="macro-chart-canvas"></canvas>
+        </div>
+        <p style="text-align:center;font-size:0.8rem;color:var(--text-light);margin-top:0.75rem;margin-bottom:0;">Calculate your macros above to see the distribution chart.</p>
+      </div>
+      <div class="info-card">
+        <h5>📖 Macro Ratios by Goal</h5>
+        <div class="info-row"><span class="info-key">⚖️ Balanced</span><span class="info-val">30% P / 40% C / 30% F</span></div>
+        <div class="info-row"><span class="info-key">💪 Build Muscle</span><span class="info-val">35% P / 45% C / 20% F</span></div>
+        <div class="info-row"><span class="info-key">🔥 Lose Weight</span><span class="info-val">40% P / 30% C / 30% F</span></div>
+        <div class="info-row"><span class="info-key">🥑 Ketogenic</span><span class="info-val">25% P / 5% C / 70% F</span></div>
+        <div class="info-row"><span class="info-key">🏃 Athletic</span><span class="info-val">30% P / 55% C / 15% F</span></div>
+        <p style="font-size:0.78rem;color:var(--text-light);margin-top:1rem;padding-top:1rem;border-top:1px solid var(--gray-border);margin-bottom:0;"><strong>Calories per gram:</strong> Protein = 4 kcal/g &nbsp;•&nbsp; Carbs = 4 kcal/g &nbsp;•&nbsp; Fats = 9 kcal/g</p>
+      </div>
+    </div>
+  </div>
+  <div id="footer-container"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

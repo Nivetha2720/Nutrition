@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Water Intake Calculator - NutritionHub</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="calculators">
+  <div id="navbar-container"></div>
+  <div class="calc-page">
+    <div class="calc-container">
+      <div class="calc-header">
+        <div class="calc-icon-lg" style="background:linear-gradient(135deg,#e3f2fd,#90caf9);">💧</div>
+        <h2>Water Intake Calculator</h2>
+        <p>Calculate your ideal daily water intake based on your body and lifestyle.</p>
+      </div>
+      <div class="calc-nav">
+        <a href="bmi.html" class="calc-nav-btn">⚖️ BMI</a>
+        <a href="calorie.html" class="calc-nav-btn">🔥 Calories</a>
+        <a href="macro.html" class="calc-nav-btn">🥗 Macros</a>
+        <a href="protein.html" class="calc-nav-btn">🥩 Protein</a>
+        <a href="carb.html" class="calc-nav-btn">🌾 Carbs</a>
+        <a href="bodyfat.html" class="calc-nav-btn">📊 Body Fat</a>
+        <a href="idealweight.html" class="calc-nav-btn">🎯 Ideal Weight</a>
+        <a href="bmr.html" class="calc-nav-btn">❤️ BMR</a>
+        <a href="water.html" class="calc-nav-btn active">💧 Water</a>
+      </div>
+      <div id="water-result" class="result-card"></div>
+      <div class="calc-form-card">
+        <h5>📋 Enter Your Details</h5>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label" for="water-weight">Weight (kg)</label>
+            <input type="number" id="water-weight" placeholder="70" min="20" max="300" value="70">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="water-activity">Activity Level</label>
+            <select class="form-select" id="water-activity">
+              <option value="sedentary">Sedentary (little/no exercise)</option>
+              <option value="light">Light (1–3 days/week)</option>
+              <option value="moderate" selected>Moderate (3–5 days/week)</option>
+              <option value="very">Very Active (6–7 days/week)</option>
+              <option value="extra">Extra Active (athlete)</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="water-climate">Climate</label>
+            <select class="form-select" id="water-climate">
+              <option value="cool">Cool / Temperate</option>
+              <option value="moderate" selected>Moderate</option>
+              <option value="hot">Hot / Humid</option>
+            </select>
+          </div>
+        </div>
+        <div class="mt-4">
+          <button type="button" class="btn-calc" onclick="calcWater()">⚡ Calculate Water Intake</button>
+        </div>
+      </div>
+      <div class="info-card">
+        <h5>📖 Hydration Tips</h5>
+        <div class="info-row"><span class="info-key">🌅 Morning</span><span class="info-val">Drink 500ml upon waking</span></div>
+        <div class="info-row"><span class="info-key">🏋️ Exercise</span><span class="info-val">Add 500–1000ml per hour</span></div>
+        <div class="info-row"><span class="info-key">🌡️ Hot weather</span><span class="info-val">Add 500–1000ml extra</span></div>
+        <div class="info-row"><span class="info-key">☕ Caffeine</span><span class="info-val">Add 200ml per caffeinated drink</span></div>
+        <p style="font-size:0.78rem;color:var(--text-light);margin-top:1rem;padding-top:1rem;border-top:1px solid var(--gray-border);margin-bottom:0;">⚠️ These are estimates. Listen to your body — thirst is a reliable indicator. Urine color (pale yellow) is a good hydration gauge.</p>
+      </div>
+    </div>
+  </div>
+  <div id="footer-container"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>
